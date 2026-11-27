@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Belajar Sejarah SK Langkawi</title>
+<title>Laman Pembelajaran Kendiri Sejarah SK Langkawi</title>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--ac:#2f55f5;--ac2:#dfe6ff;--ac3:#1b2fb0;--dk:#1b1f4b;--ink:#1b1f4b;--mut:#5d6483;--line:#dfe5f3;--sun:#ffc61a;--bad:#e0243f;--ok:#0e9f55;--display:'Fredoka','Segoe UI',system-ui,sans-serif;--body:'Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif;
@@ -1109,14 +1109,15 @@ function pickChar(u){
 function notaPage(u){
   const sps=T.flatMap(t=>t.u).find(x=>x.id===u).sp;
   set('<button class="btn alt" id="bk" type="button" style="min-height:36px;padding:6px 14px;margin-bottom:10px">← Kembali</button><div class="card"><h2>📖 Nota Unit '+u+'</h2><p class="muted">'+esc(UN[u].t)+' · Tahun '+UN[u].y+' · '+sps.length+' standard pembelajaran (DSKP KSSR Semakan 2017)</p></div>'+sps.map(p=>'<div class="card" style="padding:12px;margin-bottom:12px;box-shadow:4px 4px 0 var(--ac)"><b style="color:var(--ac)">'+p[0]+'</b> <b>'+esc(p[1])+'</b><p style="margin:6px 0 0">'+esc(NOTA[p[0]]||'')+'</p></div>').join('')+'<button class="btn full" id="lt" type="button">✏️ Mula berlatih unit ini</button>',true);
-  $q('#bk').onclick=()=>menu(u);$q('#lt').onclick=()=>mcq(u,'lat',quizN(u,NQ))}
+  $q('#bk').onclick=()=>view==='nota'?home(UN[u].y,'nota'):menu(u);$q('#lt').onclick=()=>mcq(u,'lat',quizN(u,NQ))}
 
 /* ===== Tetapan sambungan pangkalan data (isi apabila organisasi baru sedia) =====
    Jadual yang dijangka (Supabase): sj_scores(id, created_at, school, student_name, kelas, year, unit, activity, score, total)
    Dengan RLS: anon boleh INSERT sahaja. Biarkan kosong untuk simpan pada peranti murid sahaja. */
 const CONFIG={SCHOOL:'SK Langkawi',SUPABASE_URL:'',SUPABASE_KEY:'',
   /* URL Web App Google Apps Script (lihat apps_script.gs) yang menyimpan jawapan ke Google Sheet dalam Drive guru. Kosong = tidak dihantar. */
-  WEBHOOK_URL:''};
+  WEBHOOK_URL:'',
+  FORM:{url:'https://docs.google.com/forms/d/e/1FAIpQLSfMYOYYq_CC2iJcXelec9s9_WjuMEGSHc5wZODmpTlLD8UeZg/formResponse',f:{nama:'entry.2102217706',kelas:'entry.1331418900',ic4:'entry.1979448990',tahun:'entry.322806347',unit:'entry.784411841',akt:'entry.967656550',skor:'entry.1247750165',jum:'entry.270307251',but:'entry.1750113880'}}};
 let ansLog=[];
 const TC=['#0c8599','#3b5bdb','#d9480f','#ae3ec9','#087f5b','#c2255c','#2b8a3e','#e03131','#7048e8','#1098ad','#a61e4d','#1864ab'];
 const ARTN={peta:'Peta',buku:'Buku',syiling:'Syiling',keluarga:'Keluarga',sekolah:'Sekolah',rumah:'Rumah',gunung:'Gunung',sungai:'Sungai',pantai:'Pantai',padang:'Tanah pamah',ais:'Ais',gua:'Gua',kapak:'Kapak batu',kapal:'Kapal layar',candi:'Candi',istana:'Istana',mahkota:'Mahkota',keris:'Keris',neraca:'Neraca',pokok:'Pokok',getah:'Pokok getah',masjid:'Masjid',gereja:'Gereja',kuil:'Kuil',lombong:'Lombong',padi:'Padi',kilang:'Kilang',dewan:'Dewan',garis:'Garis masa',skrol:'Surat perjanjian',bendera:'Bendera',bungaraya:'Bunga raya',tanglung:'Tanglung',ketupat:'Ketupat',pelita:'Pelita',gong:'Gong',congkak:'Congkak',wau:'Wau',raket:'Raket badminton',bola:'Bola sepak',glob:'Glob',salam:'Berjabat salam'};
@@ -1142,6 +1143,7 @@ const starStr=n=>'★'.repeat(n)+'☆'.repeat(3-n);
 
 async function report(unit,act,score,total){
   const row={school:CONFIG.SCHOOL,student_name:prof.name,kelas:prof.kelas,ic4:prof.ic4||'',verified:!!prof.verified,year:UN[unit].y,unit,unit_title:UN[unit].t,activity:act,score,total,answers:ansLog,at:new Date().toISOString()};
+  if(CONFIG.FORM&&CONFIG.FORM.url){try{const f=CONFIG.FORM.f,b=new URLSearchParams();b.set(f.nama,row.student_name||'');b.set(f.kelas,row.kelas||'');b.set(f.ic4,row.ic4||'');b.set(f.tahun,'Tahun '+row.year);b.set(f.unit,row.unit+' '+row.unit_title);b.set(f.akt,row.activity);b.set(f.skor,String(row.score));b.set(f.jum,String(row.total));b.set(f.but,JSON.stringify(row.answers||[]).slice(0,45000));await fetch(CONFIG.FORM.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:b.toString()})}catch(e){}}
   if(CONFIG.WEBHOOK_URL){try{await fetch(CONFIG.WEBHOOK_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(row)})}catch(e){}}
   if(CONFIG.SUPABASE_URL&&CONFIG.SUPABASE_KEY){
   try{await fetch(CONFIG.SUPABASE_URL+'/rest/v1/sj_scores',{method:'POST',headers:{'Content-Type':'application/json',apikey:CONFIG.SUPABASE_KEY,Authorization:'Bearer '+CONFIG.SUPABASE_KEY,Prefer:'return=minimal'},
@@ -1182,7 +1184,7 @@ function tfQs(u,n){return shuf(factsOf(u)).slice(0,n).map(x=>{const t=Math.rando
 /* ===== UI ===== */
 const app=document.getElementById('app');
 let view='latihan';
-const NAVS=[['latihan','📚','Latihan'],['kuiz','🧠','Kuiz'],['rakan','🤖','Rakan'],['game','🎮','Game']];
+const NAVS=[['nota','📖','Nota'],['latihan','📚','Latihan'],['kuiz','🧠','Kuiz'],['rakan','🤖','Rakan'],['game','🎮','Game']];
 const rays=(()=>{let o='';for(let k=0;k<12;k++){const t=k*Math.PI/6;o+='<line x1="'+(100+44*Math.cos(t)).toFixed(1)+'" y1="'+(70+44*Math.sin(t)).toFixed(1)+'" x2="'+(100+58*Math.cos(t)).toFixed(1)+'" y2="'+(70+58*Math.sin(t)).toFixed(1)+'"/>'}return o})();
 const DECO='<svg class="deco" viewBox="0 0 170 170" aria-hidden="true"><circle cx="100" cy="70" r="34" fill="#ffc61a"/><circle cx="100" cy="70" r="26" fill="#ffd75e"/><g stroke="#ffc61a" stroke-width="5" stroke-linecap="round">'+rays+'</g><g fill="#ffd75e"><path d="M40 40l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M150 130l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g></svg>';
 const SKY='<svg viewBox="0 0 1000 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><radialGradient id="sg"><stop offset="0" stop-color="#fff4b8"/><stop offset=".5" stop-color="#ffc61a"/><stop offset="1" stop-color="#ff9a3d" stop-opacity="0"/></radialGradient></defs><circle cx="520" cy="86" r="92" fill="url(#sg)" opacity=".8"/><circle cx="520" cy="86" r="40" fill="#ffd75e"/>'+
@@ -1199,9 +1201,9 @@ const heroHtml=(nav,full)=>{
   const rk=prof?rank():null;
   const who=prof?'<div class="who"><span class="chip">'+esc(prof.name)+' · '+esc(prof.kelas)+'</span><span class="chip">'+rk[2]+' '+rk[1]+' · '+pts+' mata</span><button class="lnk" id="out" type="button">Tukar murid</button></div>':'';
   const th='<button id="th" type="button" aria-label="Tukar tema warna" title="Tukar tema warna">🎨</button>';
-  if(!nav&&!full)return '<header class="hero compact">'+th+'<div class="hin"><div class="row2"><div style="display:flex;align-items:center;gap:10px"><div class="logo">🦅</div><div><h1>Belajar Sejarah</h1><small>'+esc(CONFIG.SCHOOL)+'</small></div></div>'+(prof?'<span class="chip">'+rk[2]+' '+pts+' mata</span>':'')+'</div></div></header>';
+  if(!nav&&!full)return '<header class="hero compact">'+th+'<div class="hin"><div class="row2"><div style="display:flex;align-items:center;gap:10px"><div class="logo">🦅</div><div><h1>Laman Pembelajaran Kendiri Sejarah</h1><small>'+esc(CONFIG.SCHOOL)+'</small></div></div>'+(prof?'<span class="chip">'+rk[2]+' '+pts+' mata</span>':'')+'</div></div></header>';
   const nU=Object.keys(UN).length;
-  return '<header class="hero">'+th+'<div class="hin"><p class="eyebrow">Selamat datang, murid dan ibu bapa</p><h1>Belajar Sejarah SK Langkawi</h1><p class="sub">Latihan, kuiz dan permainan Sejarah Tahun 4 hingga 6 untuk murid sekolah kebangsaan, bersama guru sejarah pilihan kamu.</p>'+
+  return '<header class="hero">'+th+'<div class="hin"><p class="eyebrow">Selamat datang, murid dan ibu bapa</p><h1>Laman Pembelajaran Kendiri Sejarah<br>SK Langkawi</h1><p class="sub">Latihan, kuiz dan permainan Sejarah Tahun 4 hingga 6 untuk murid sekolah kebangsaan, bersama guru sejarah pilihan kamu.</p>'+
    '<div class="stats"><div class="st"><i>🎓</i><div><b>3</b><small>Tahun</small></div></div><div class="st"><i>📚</i><div><b>'+T.length+'</b><small>Tajuk</small></div></div><div class="st"><i>🧩</i><div><b>'+nU+'</b><small>Unit</small></div></div><div class="st"><i>🎮</i><div><b>4</b><small>Permainan</small></div></div></div>'+who+'<div class="sky">'+SKY+'</div>'+
    (nav&&prof?'<nav class="nav">'+NAVS.map(n=>'<button type="button" data-v="'+n[0]+'" aria-current="'+(n[0]===view)+'"><i>'+n[1]+'</i>'+n[2]+'</button>').join('')+'</nav>':'')+'</div></header>'};
 const set=(h,nav,full)=>{app.innerHTML=heroHtml(nav,full)+'<main class="main">'+h+'</main>';
@@ -1236,8 +1238,8 @@ function home(y,mode){
   if(mode)view=mode;mode=view;
   document.body.dataset.y=y;prof.year=y;saveProf();
   const r=rank(),nx=RANKS.find(x=>x[0]>pts),pct=nx?Math.round((pts-r[0])/(nx[0]-r[0])*100):100;
-  const head={latihan:'📚 Latihan: pilih unit untuk berlatih',kuiz:'🧠 Kuiz: uji penguasaan kamu',game:'🎮 Game: pilih unit, kemudian watak'}[mode];
-  const tips={latihan:['Baca <b>Nota unit</b> dahulu.','Cuba latihan objektif, betul/salah, isi tempat kosong dan padanan.','Setiap jawapan betul bermata 10.'],
+  const head={nota:'📖 Nota: pilih unit untuk membaca nota lengkap',latihan:'📚 Latihan: pilih unit untuk berlatih',kuiz:'🧠 Kuiz: uji penguasaan kamu',game:'🎮 Game: pilih unit, kemudian watak'}[mode];
+  const tips={nota:['Setiap unit ada nota lengkap mengikut DSKP.','Baca satu standard pembelajaran demi satu.','Selepas membaca, tekan Mula berlatih.'],latihan:['Baca <b>Nota unit</b> dahulu.','Cuba latihan objektif, betul/salah, isi tempat kosong dan padanan.','Setiap jawapan betul bermata 10.'],
    kuiz:['Pilih bilangan soalan: 10 hingga 50.','Jawapan kuiz dicatat untuk guru.','Dapatkan 3 bintang untuk setiap unit!'],
    game:['Pilih watak kegemaran: pahlawan atau puteri.','Ada 4 permainan berlainan.','Mata permainan ditambah ke pangkat kamu.']}[mode];
   const left='<h2 style="margin:0 0 10px;font-size:20px;color:var(--ac3)">'+head+'</h2><div class="tabs" role="tablist">'+[4,5,6].map(v=>'<button class="tab" role="tab" data-y="'+v+'" aria-selected="'+(v===y)+'" type="button">Tahun '+v+'</button>').join('')+'</div>'+
@@ -1246,7 +1248,7 @@ function home(y,mode){
    '<div class="card"><h2>Cara belajar</h2><ul class="tip">'+tips.map(t=>'<li>'+t+'</li>').join('')+'</ul></div>';
   set('<div class="cols2"><section>'+left+'</section><aside>'+right+'</aside></div>',true);
   app.querySelectorAll('.tab').forEach(b=>b.onclick=()=>home(+b.dataset.y));
-  app.querySelectorAll('.unit').forEach(b=>b.onclick=()=>mode==='game'?pickChar(b.dataset.u):mode==='kuiz'?kuizMenu(b.dataset.u):menu(b.dataset.u));
+  app.querySelectorAll('.unit').forEach(b=>b.onclick=()=>mode==='game'?pickChar(b.dataset.u):mode==='nota'?notaPage(b.dataset.u):mode==='kuiz'?kuizMenu(b.dataset.u):menu(b.dataset.u));
   const al=document.createElement('p');al.className='c muted';al.innerHTML='<a href="#" id="adm" style="color:inherit">Pentadbir (guru)</a>';app.querySelector('.main').appendChild(al);$q('#adm').onclick=e=>{e.preventDefault();isAdmin?adminHome():adminLogin()}}
 
 function menu(u){
