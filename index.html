@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laman Pembelajaran Kendiri Sejarah SK Langkawi</title>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Bungee&family=Rubik:wght@600;800&display=swap" rel="stylesheet">
 <style>
 :root{--ac:#2f55f5;--ac2:#dfe6ff;--ac3:#1b2fb0;--dk:#1b1f4b;--ink:#1b1f4b;--mut:#5d6483;--line:#dfe5f3;--sun:#ffc61a;--bad:#e0243f;--ok:#0e9f55;--display:'Fredoka','Segoe UI',system-ui,sans-serif;--body:'Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif;
 --hero:linear-gradient(180deg,#1f35c9 0%,#5b3fd0 34%,#c63fa6 64%,#ff8f5c 100%);--page:linear-gradient(180deg,#e8f0ff,#f6f0ff 70%);--strip:linear-gradient(90deg,#2f55f5,#8b3fd6,#e2409d);--sh:0 10px 28px rgba(40,50,130,.13)}
 body[data-y="4"]{--ac:#0a8f86;--ac2:#d6f4f0;--ac3:#06615c}
 body[data-y="5"]{--ac:#2f55f5;--ac2:#dfe6ff;--ac3:#1b2fb0}
 body[data-y="6"]{--ac:#d3306b;--ac2:#fde0ea;--ac3:#8f1648}
-body[data-th=tenang]{--hero:linear-gradient(180deg,#0a3556 0%,#0b6e7a 48%,#2f9d8b 72%,#f2b45f 100%);--page:#eef4f2;--strip:linear-gradient(90deg,#0b6e7a,#f4b942);--dk:#14213d;--sh:0 8px 22px rgba(20,33,61,.1)}
+body[data-th=emas],body[data-th=emas][data-y]{--ac:#1e4fc2;--ac2:#fff1c7;--ac3:#0d2b73;--dk:#0b1f4d;--ink:#0b1f4d;--hero:linear-gradient(180deg,#0b1f4d 0%,#1e4fc2 52%,#e9b32a 100%);--page:#fbf6e8;--strip:linear-gradient(90deg,#1e4fc2,#f4b400);--sh:0 8px 22px rgba(11,31,77,.14);--sun:#f4b400}
 *{box-sizing:border-box}
 body{margin:0;font-family:var(--body);color:var(--dk);background:var(--page) fixed;min-height:100vh;font-size:16px;line-height:1.5}
 button,input,select{font-family:inherit}
@@ -1200,19 +1200,19 @@ const SKY='<svg viewBox="0 0 1000 160" preserveAspectRatio="xMidYMax slice" aria
 const heroHtml=(nav,full)=>{
   const rk=prof?rank():null;
   const who=prof?'<div class="who"><span class="chip">'+esc(prof.name)+' · '+esc(prof.kelas)+'</span><span class="chip">'+rk[2]+' '+rk[1]+' · '+pts+' mata</span><button class="lnk" id="out" type="button">Tukar murid</button></div>':'';
-  const th='<button id="th" type="button" aria-label="Tukar tema warna" title="Tukar tema warna">🎨</button>';
+  const th='';
   if(!nav&&!full)return '<header class="hero compact">'+th+'<div class="hin"><div class="row2"><div style="display:flex;align-items:center;gap:10px"><div class="logo">🦅</div><div><h1>Laman Pembelajaran Kendiri Sejarah</h1><small>'+esc(CONFIG.SCHOOL)+'</small></div></div>'+(prof?'<span class="chip">'+rk[2]+' '+pts+' mata</span>':'')+'</div></div></header>';
   const nU=Object.keys(UN).length;
   return '<header class="hero">'+th+'<div class="hin"><p class="eyebrow">Selamat datang, murid dan ibu bapa</p><h1>Laman Pembelajaran Kendiri Sejarah<br>SK Langkawi</h1><p class="sub">Latihan, kuiz dan permainan Sejarah Tahun 4 hingga 6 untuk murid sekolah kebangsaan, bersama guru sejarah pilihan kamu.</p>'+
    '<div class="stats"><div class="st"><i>🎓</i><div><b>3</b><small>Tahun</small></div></div><div class="st"><i>📚</i><div><b>'+T.length+'</b><small>Tajuk</small></div></div><div class="st"><i>🧩</i><div><b>'+nU+'</b><small>Unit</small></div></div><div class="st"><i>🎮</i><div><b>4</b><small>Permainan</small></div></div></div>'+who+'<div class="sky">'+SKY+'</div>'+
    (nav&&prof?'<nav class="nav">'+NAVS.map(n=>'<button type="button" data-v="'+n[0]+'" aria-current="'+(n[0]===view)+'"><i>'+n[1]+'</i>'+n[2]+'</button>').join('')+'</nav>':'')+'</div></header>'};
 const set=(h,nav,full)=>{app.innerHTML=heroHtml(nav,full)+'<main class="main">'+h+'</main>';
-  const tb=app.querySelector('#th');if(tb)tb.onclick=toggleTheme;const ob=app.querySelector('#out');if(ob)ob.onclick=logout;
+  const ob=app.querySelector('#out');if(ob)ob.onclick=logout;
   app.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;v==='rakan'?rakanHome():home(prof.year||4,v)});window.scrollTo(0,0)};
 const gameHome=()=>home(prof.year||4,'game');
 const $q=s=>app.querySelector(s);
-document.body.dataset.th=store.get('sjl_th')||'berani';
-const toggleTheme=()=>{const t=document.body.dataset.th==='tenang'?'berani':'tenang';document.body.dataset.th=t;store.set('sjl_th',t)};
+document.body.dataset.th='emas';
+const THS=['berani','tenang','emas'];const toggleTheme=()=>{const t=THS[(THS.indexOf(document.body.dataset.th)+1)%THS.length];document.body.dataset.th=t;store.set('sjl_th',t)};
 
 const ICSALT='ic-lgk-27';
 const icKey=(k,n)=>k+'|'+n;
