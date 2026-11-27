@@ -101,6 +101,55 @@ label{font-size:13px;color:var(--mut)}
 .deco{top:44px}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.card{animation:none}.unit,.act{transition:none}}
+/* ===== Tema funky (emas & biru) ===== */
+body[data-th=emas]{--display:'Rubik','Segoe UI',system-ui,sans-serif;--navy:#0b1f4d;--gold:#ffc61a;--pink:#ff4f9a;--sh:5px 5px 0 var(--navy);background:#fff8e1 radial-gradient(#f1d98a 1.6px,transparent 1.8px) 0 0/22px 22px fixed}
+body[data-th=emas] h1,body[data-th=emas] h2,body[data-th=emas] h3,body[data-th=emas] .btn,body[data-th=emas] .tab,body[data-th=emas] .nav button{font-weight:800}
+body[data-th=emas] .hero{background:var(--gold);color:var(--navy);border-radius:0;border-bottom:5px solid var(--navy);box-shadow:0 8px 0 var(--pink);padding-bottom:18px}
+body[data-th=emas] .hero::before{opacity:1;background:radial-gradient(circle at 12% 30%,var(--pink) 0 22px,transparent 23px),radial-gradient(circle at 88% 18%,#1e4fc2 0 34px,transparent 35px),repeating-linear-gradient(135deg,transparent 0 26px,rgba(11,31,77,.07) 26px 30px)}
+body[data-th=emas] .hero::after{content:"";position:absolute;right:10%;bottom:-18px;width:0;height:0;border-left:36px solid transparent;border-right:36px solid transparent;border-bottom:62px solid #1e4fc2;transform:rotate(14deg);opacity:.9;pointer-events:none}
+body[data-th=emas] .sky,body[data-th=emas] .deco{display:none}
+body[data-th=emas] .eyebrow{display:inline-block;background:var(--navy);color:var(--gold);font-style:normal;padding:3px 12px;border-radius:8px;transform:rotate(-2deg);margin-bottom:10px}
+body[data-th=emas] .hero h1{font-family:'Bungee','Rubik',sans-serif;font-weight:400;color:#1e4fc2;text-shadow:2px 2px 0 #fff,4px 4px 0 var(--navy);transform:rotate(-1deg);line-height:1.12;margin:4px 0 12px;font-size:clamp(24px,6vw,42px);letter-spacing:.5px}
+body[data-th=emas] .sub{color:var(--navy);font-weight:700}
+body[data-th=emas] .st{background:#fff;border:3px solid var(--navy);box-shadow:4px 4px 0 var(--navy);border-radius:14px;backdrop-filter:none;color:var(--navy)}
+body[data-th=emas] .st:nth-child(odd){transform:rotate(-2deg)}body[data-th=emas] .st:nth-child(even){transform:rotate(1.6deg)}
+body[data-th=emas] .st small{color:#3b4a78;font-weight:700}
+body[data-th=emas] .st i{background:var(--pink);border:2px solid var(--navy)}
+body[data-th=emas] .chip{background:#fff;color:var(--navy);border:3px solid var(--navy);box-shadow:3px 3px 0 var(--navy)}
+body[data-th=emas] .lnk{color:var(--navy);font-weight:700}
+body[data-th=emas] .nav{padding:4px 4px 8px}
+body[data-th=emas] .nav button{background:#fff;color:var(--navy);backdrop-filter:none;border:3px solid var(--navy);box-shadow:4px 4px 0 var(--navy);border-radius:14px}
+body[data-th=emas] .nav button[aria-current=true]{background:#1e4fc2;color:#fff;box-shadow:4px 4px 0 var(--pink);transform:translateY(-3px) rotate(-1.5deg)}
+body[data-th=emas] #th{background:#fff;border:3px solid var(--navy);box-shadow:3px 3px 0 var(--navy)}
+body[data-th=emas] .hero.compact{border-radius:0}body[data-th=emas] .hero.compact h1{font-size:17px;text-shadow:none;transform:none;color:var(--navy)}
+body[data-th=emas] .card{border:3px solid var(--navy);border-radius:18px;box-shadow:var(--sh)}
+body[data-th=emas] .card::before{display:none}
+body[data-th=emas] .card h2{display:inline-block;color:var(--navy);background:linear-gradient(transparent 58%,var(--gold) 58%);padding:0 4px;margin:0 0 10px}
+body[data-th=emas] .hello{background:#1e4fc2;color:#fff;box-shadow:5px 5px 0 var(--pink)}body[data-th=emas] .hello h2{color:#fff;background:none}
+body[data-th=emas] .btn{background:#1e4fc2;border:3px solid var(--navy);box-shadow:4px 4px 0 var(--navy);border-radius:14px}
+body[data-th=emas] .btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--navy)}
+body[data-th=emas] .btn.alt{background:#fff;color:var(--navy);box-shadow:4px 4px 0 var(--navy)}
+body[data-th=emas] .btn.sun{background:var(--gold);color:var(--navy)}
+body[data-th=emas] .tab{background:#fff;color:var(--navy);border:3px solid var(--navy);box-shadow:3px 3px 0 var(--navy);border-radius:14px}
+body[data-th=emas] .tab[aria-selected=true]{background:#1e4fc2;color:#fff;box-shadow:3px 3px 0 var(--pink)}
+body[data-th=emas] .main h2[style]{color:var(--navy)!important}body[data-th=emas] .main h3{color:var(--navy)!important}
+body[data-th=emas] .unit{border:3px solid var(--navy);border-radius:16px;box-shadow:5px 5px 0 var(--navy);background:var(--tc,var(--ac))}
+body[data-th=emas] .unit:nth-child(odd){transform:rotate(-.7deg)}body[data-th=emas] .unit:nth-child(even){transform:rotate(.7deg)}
+body[data-th=emas] .unit:hover{transform:translate(-2px,-3px) rotate(0);box-shadow:8px 8px 0 var(--navy)}
+body[data-th=emas] .unit .ui{background:#fff;border:2px solid var(--navy);border-radius:50%}
+body[data-th=emas] .stars{text-shadow:1px 1px 0 var(--navy)}
+body[data-th=emas] .act{background:#1e4fc2;border:3px solid var(--navy);box-shadow:5px 5px 0 var(--navy);border-radius:16px}
+body[data-th=emas] .act:nth-child(3n+2){background:var(--pink)}body[data-th=emas] .act:nth-child(3n){background:#e9a800;color:var(--navy)}body[data-th=emas] .act:nth-child(3n) small{color:var(--navy)}
+body[data-th=emas] .act:hover{transform:translate(-2px,-3px);box-shadow:8px 8px 0 var(--navy)}
+body[data-th=emas] .opt,body[data-th=emas] .cell{border:3px solid var(--navy);box-shadow:3px 3px 0 var(--navy);border-radius:12px}
+body[data-th=emas] .opt:hover{background:#fff1c7}body[data-th=emas] .cell.sel{background:#fff1c7}
+body[data-th=emas] input.t,body[data-th=emas] select.t{border:3px solid var(--navy);border-radius:12px}
+body[data-th=emas] .bar{border:3px solid var(--navy);height:18px;background:#fff}body[data-th=emas] .bar div{background:repeating-linear-gradient(45deg,#1e4fc2 0 10px,#2f67e8 10px 20px)}
+body[data-th=emas] .pill{border:2px solid var(--navy);background:var(--gold);color:var(--navy)}
+body[data-th=emas] .mc{border:3px solid var(--navy);background:#1e4fc2}
+body[data-th=emas] .muted,body[data-th=emas] label{color:#3b4a78}
+@media(max-width:560px){body[data-th=emas] .hero h1{max-width:100%}body[data-th=emas] .hero::after{display:none}}
+
 </style></head><body data-y="4"><div id="app"></div>
 <script>
 (function(){
