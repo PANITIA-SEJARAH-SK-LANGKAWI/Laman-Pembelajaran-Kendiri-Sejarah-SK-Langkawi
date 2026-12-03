@@ -1639,7 +1639,7 @@ function tfQs(u,n){return shuf(factsOf(u)).slice(0,n).map(x=>{const t=Math.rando
 /* ===== UI ===== */
 const app=document.getElementById('app');
 let view='latihan';
-const NAVS=[['nota','📖','Nota'],['latihan','📚','Latihan'],['kuiz','🧠','Kuiz'],['rakan','🤖','Rakan'],['game','🎮','Game']];
+const NAVS=[['nota','📖','Nota'],['latihan','📚','Latihan'],['kuiz','🧠','Kuiz'],['rakan','🤖','Rakan'],['game','🎮','Game'],['bendera','🚩','Bendera']];
 const rays=(()=>{let o='';for(let k=0;k<12;k++){const t=k*Math.PI/6;o+='<line x1="'+(100+44*Math.cos(t)).toFixed(1)+'" y1="'+(70+44*Math.sin(t)).toFixed(1)+'" x2="'+(100+58*Math.cos(t)).toFixed(1)+'" y2="'+(70+58*Math.sin(t)).toFixed(1)+'"/>'}return o})();
 const DECO='<svg class="deco" viewBox="0 0 170 170" aria-hidden="true"><circle cx="100" cy="70" r="34" fill="#ffc61a"/><circle cx="100" cy="70" r="26" fill="#ffd75e"/><g stroke="#ffc61a" stroke-width="5" stroke-linecap="round">'+rays+'</g><g fill="#ffd75e"><path d="M40 40l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M150 130l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g></svg>';
 const SKY='<svg viewBox="0 0 1000 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><radialGradient id="sg"><stop offset="0" stop-color="#fff4b8"/><stop offset=".5" stop-color="#ffc61a"/><stop offset="1" stop-color="#ff9a3d" stop-opacity="0"/></radialGradient></defs><circle cx="520" cy="86" r="92" fill="url(#sg)" opacity=".8"/><circle cx="520" cy="86" r="40" fill="#ffd75e"/>'+
@@ -1663,7 +1663,7 @@ const heroHtml=(nav,full)=>{
    (nav&&prof?'<nav class="nav">'+NAVS.map(n=>'<button type="button" data-v="'+n[0]+'" aria-current="'+(n[0]===view)+'"><i>'+n[1]+'</i>'+n[2]+'</button>').join('')+'</nav>':'')+'</div></header>'};
 const set=(h,nav,full)=>{app.innerHTML=heroHtml(nav,full)+'<main class="main">'+h+'</main>';
   const ob=app.querySelector('#out');if(ob)ob.onclick=logout;
-  app.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;v==='rakan'?rakanHome():home(prof.year||4,v)});window.scrollTo(0,0)};
+  app.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(v==='bendera'){location.href='bendera.html';return}v==='rakan'?rakanHome():home(prof.year||4,v)});window.scrollTo(0,0)};
 const gameHome=()=>home(prof.year||4,'game');
 const $q=s=>app.querySelector(s);
 document.body.dataset.th='emas';
